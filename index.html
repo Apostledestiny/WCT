@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>WCT</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a0a0a;color:#E8C86A;min-height:100vh}
+.page{display:none;padding:18px 16px 90px;max-width:430px;margin:0 auto}
+.page.active{display:block}
+h1{font-size:42px;text-align:center}
+.sub{text-align:center;font-size:14px;opacity:.8;margin:4px 0 18px}
+.card{background:#111;border:1px solid #E8C86A;border-radius:18px;padding:18px;margin-bottom:14px}
+.gold{background:linear-gradient(135deg,#f5d67a,#c9a94a,#f5d67a);color:#000;border-radius:18px;padding:28px 16px;text-align:center;font-weight:900}
+.gold-big{font-size:30px}
+.btn{width:100%;background:#E8C86A;color:#000;border:none;padding:14px;border-radius:10px;font-weight:900;font-size:16px;cursor:pointer}
+.btn2{background:#E8C86A;color:#000;border:none;padding:10px 14px;border-radius:8px;font-weight:900;cursor:pointer}
+input{width:100%;padding:14px;border-radius:10px;border:none;background:#fff;color:#000;font-size:15px;margin-bottom:12px}
+.row{display:flex;gap:10px}
+.row>div{flex:1;background:#111;border:1px solid #E8C86A;border-radius:14px;padding:18px 8px;text-align:center;font-size:13px;font-weight:700;line-height:1.4}
+.small{font-size:13px;opacity:.9;line-height:1.6}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0a0a0a;border-top:1px solid #333;display:flex;justify-content:space-around;padding:10px 0;max-width:430px;margin:0 auto}
+.nav div{text-align:center;font-size:11px;color:#888;cursor:pointer}
+.nav div.on{color:#E8C86A}
+.badge{background:#2a2310;color:#E8C86A;padding:6px 14px;border-radius:20px;font-size:12px;display:inline-block}
+.flex{display:flex;justify-content:space-between;align-items:center}
+.adbox{background:#1a1a1a;border:1px dashed #E8C86A;border-radius:12px;padding:14px;text-align:center;margin-top:14px}
+</style></head><body>
+
+<!-- LOGIN -->
+<div id="p-login" class="page active">
+<div style="text-align:center;margin:30px 0 20px"><div style="font-size:48px">👑</div><h1 style="font-size:64px">WCT</h1><p style="font-size:20px">World Class Token</p><p id="welcome" style="color:#fff;margin-top:8px"></p></div>
+<div style="background:#111;padding:20px;border-radius:20px">
+<input id="email" placeholder="Email or Phone Number">
+<input id="pass" type="password" placeholder="Password">
+<button class="btn" onclick="go('p-home')">LOGIN</button>
+<p style="text-align:center;margin:12px;color:#aaa;font-size:13px">Forgot Password?</p>
+<p style="text-align:center;color:#888">——— Or ———</p>
+<div id="g_id_onload" data-client_id="316500655190-9q2ekvplar2evdi108jhak271q1fbs7r.apps.googleusercontent.com" data-callback="handleGoogle" data-auto_prompt="false"></div>
+<div class="g_id_signin" data-type="standard" data-size="large" data-theme="outline" data-text="continue_with" data-shape="rectangular" data-logo_alignment="left" style="margin-top:12px"></div>
+<p style="text-align:center;margin-top:18px;color:#aaa;font-size:13px">Don't have an account?<br><b style="color:#E8C86A;font-size:15px" onclick="alert('Use Google to create account!')">Create Account with Google</b></p>
+</div></div>
+
+<!-- HOME -->
+<div id="p-home" class="page">
+<h1>WCT</h1>
+<div class="gold"><span class="gold-big"><span id="bal">0.00</span> WCT &nbsp; <span id="timer">24:00:00</span></span></div>
+<div class="card" style="margin-top:16px"><div class="row"><button class="btn" onclick="startMine()">⛏️ START MINING</button><button class="btn" onclick="claim()">⬇️ CLAIM NOW</button></div></div>
+<div class="row"><div onclick="go('p-earn')">◎<br><br>EARN</div><div onclick="go('p-boost')">💰<br><br>BUY BOOST</div><div onclick="go('p-auto')">🕒<br><br>BUY AUTO<br>CLAIM</div></div>
+<div class="card"><p class="small">Balance: <span id="bal2">0.00</span> WCT • Rate: 1.0/hr<br>Session: 2 WCT per 2 hours • 1 WCT = $0.50</p><p id="mineStatus" style="margin-top:8px;color:#fff">Press START MINING to begin</p></div>
+<div class="adbox"><p style="font-size:11px;color:#888">ADVERTISEMENT</p><p style="color:white;font-weight:bold;margin:6px 0">Your Ad Here - Buy This Space!</p><p style="font-size:12px;color:#aaa">Contact WCT Admin to advertise</p><button class="btn2" style="margin-top:8px" onclick="alert('Advertise with us!')">Advertise Here</button></div>
+</div>
+
+<!-- WALLET -->
+<div id="p-wallet" class="page">
+<h1>Wallet</h1><div style="height:10px"></div>
+<div class="card"><p>💼 FIRST WALLET</p><h2 style="text-align:center;font-size:34px;margin:14px 0"><span id="w1">0.00</span> WCT</h2><button class="btn" onclick="alert('Migrated! Watch Ad = FREE, No Ad = 1% Fee')">MIGRATE</button><p style="text-align:center;font-size:12px;margin-top:8px">Watch Ad = FREE, No Ad = 1% Fee</p></div>
+<div class="card"><p>💼 MAIN WALLET</p><div class="flex" style="margin:14px 0"><span>WCT</span><b id="wMain">0.00</b></div><div class="flex"><span>USDT</span><b>0.00</b></div><div class="row" style="margin-top:14px"><button class="btn2" onclick="alert('Swap coming')">SWAP</button><button class="btn2" onclick="alert('Send coming')">SEND</button><button class="btn2" onclick="alert('Receive coming')">RECEIVE</button></div><div style="border:1px solid #E8C86A;border-radius:20px;padding:10px;text-align:center;margin-top:10px">🔒 KYC Locked</div><div style="border:1px solid #E8C86A;border-radius:20px;padding:10px;text-align:center;margin-top:10px">🔒 P2P Locked</div></div>
+<div class="adbox"><p style="font-size:11px;color:#888">ADVERTISEMENT</p><p style="color:white;font-weight:bold;margin:6px 0">Your Ad Here</p><button class="btn2" style="margin-top:8px" onclick="alert('Advertise with us!')">Advertise Here</button></div>
+</div>
+
+<!-- BOOST -->
+<div id="p-boost" class="page">
+<h1>BUY BOOST</h1><p class="sub"><span class="badge">WCT • World Class Token</span></p>
+<div class="card"><div class="flex"><div><b>🚀 BOOST 2 USDT</b><br><span class="small">Add Extra 2.5 Mining</span></div><button class="btn2" onclick="buy('Boost 2 USDT')">BUY</button></div></div>
+<div class="card"><div class="flex"><div><b>🚀 BOOST 5 USDT</b><br><span class="small">Add Extra 6.5 Mining</span></div><button class="btn2" onclick="buy('Boost 5 USDT')">BUY</button></div></div>
+<div class="card"><div class="flex"><div><b>🚀 BOOST 10 USDT</b><br><span class="small">Add Extra 8% Mining</span></div><button class="btn2" onclick="buy('Boost 10 USDT')">BUY</button></div></div>
+</div>
+
+<!-- AUTO CLAIM -->
+<div id="p-auto" class="page">
+<h1 style="font-size:32px">BUY AUTO CLAIM</h1><p class="sub">WCT • World Class Token</p>
+<div class="card"><div class="flex"><div><b style="font-size:20px">🕒 AUTO CLAIM<br>3.5 USDT</b><br><span class="small">• 2 Weeks Claiming<br>• Add 1.5% of Mining</span></div><button class="btn2" onclick="buy('Auto Claim 3.5')">BUY</button></div></div>
+<div class="card"><div class="flex"><div><b style="font-size:20px">💎 AUTO CLAIM<br>5 USDT</b><br><span class="small">• 3 Weeks Claiming<br>• Add 3% of Mining</span></div><button class="btn2" onclick="buy('Auto Claim 5')">BUY</button></div></div>
+<div class="card"><div class="flex"><div><b style="font-size:20px">📅 AUTO CLAIM<br>10 USDT</b><br><span class="small">• 1 Month Claiming<br>• Add 6% of Mining</span></div><button class="btn2" onclick="buy('Auto Claim 10')">BUY</button></div></div>
+</div>
+
+<!-- EARN -->
+<div id="p-earn" class="page">
+<h1>EARN</h1><p class="sub">More ways to earn WCT</p>
+<div class="card"><b>👥 Referral</b><p class="small">Invite friends, earn 10% of their mining</p><button class="btn" style="margin-top:10px" onclick="alert('Your link: wct.app/r/YOU123')">Copy Referral Link</button></div>
+<div class="card"><b>📺 Watch Ads</b><p class="small">Watch ad, get free migrate + bonus</p><button class="btn" style="margin-top:10px" onclick="alert('Ad reward +0.10 WCT')">Watch Ad</button></div>
+<div class="card"><b>✅ Daily Check-in</b><p class="small">Come every day, get bonus</p><button class="btn" style="margin-top:10px" onclick="alert('Check-in +0.05 WCT')">Check-in Today</button></div>
+</div>
+
+<div class="nav" id="nav" style="display:none">
+<div id="n-home" class="on" onclick="go('p-home')">🏠<br>Home</div>
+<div onclick="go('p-home')">⛏️<br>Mining</div>
+<div id="n-earn" onclick="go('p-earn')">💲<br>Earn</div>
+<div id="n-wallet" onclick="go('p-wallet')">💼<br>Wallet</div>
+<div onclick="go('p-boost')">•••<br>More</div>
+</div>
+
+<script>
+let bal=0, sec=86400, mining=false, timerId;
+function go(id){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById(id).classList.add('active'); document.getElementById('nav').style.display=id=='p-login'?'none':'flex'; document.querySelectorAll('.nav div').forEach(d=>d.classList.remove('on')); if(id=='p-home') document.getElementById('n-home').classList.add('on'); if(id=='p-wallet') document.getElementById('n-wallet').classList.add('on'); if(id=='p-earn') document.getElementById('n-earn').classList.add('on'); window.scrollTo(0,0); }
+function startMine(){ if(mining){alert('Already mining!');return} mining=true; document.getElementById('mineStatus').innerText='⛏️ Mining... 1.0/hr'; timerId=setInterval(()=>{ sec--; bal+=1/3600; let h=String(Math.floor(sec/3600)).padStart(2,'0'),m=String(Math.floor(sec%3600/60)).padStart(2,'0'),s=String(sec%60).padStart(2,'0'); document.getElementById('timer').innerText=h+':'+m+':'+s; document.getElementById('bal').innerText=bal.toFixed(2); document.getElementById('bal2').innerText=bal.toFixed(2); document.getElementById('w1').innerText=bal.toFixed(2); },1000); }
+function claim(){ if(bal<=0){alert('Mine first!');return} document.getElementById('wMain').innerText=bal.toFixed(2); alert('Claimed '+bal.toFixed(2)+' WCT to Main Wallet!'); bal=0; document.getElementById('bal').innerText='0.00'; document.getElementById('bal2').innerText='0.00'; }
+function buy(x){ alert(x+' selected! Pay with USDT to activate.'); }
+function handleGoogle(response){
+  try{
+    var payload = JSON.parse(atob(response.credential.split('.')[1]));
+    localStorage.setItem('wct_user', JSON.stringify(payload));
+    document.getElementById('welcome').innerText = 'Welcome, ' + (payload.name || payload.email);
+    document.getElementById('email').value = payload.email || '';
+    alert('Welcome ' + (payload.name || payload.email) + '!');
+    go('p-home');
+  }catch(e){ alert('Google login done!'); go('p-home'); }
+}
+</script></body></html>
